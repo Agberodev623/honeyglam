@@ -233,10 +233,20 @@ export default function App() {
                   <a
                     key={item.name}
                     href={item.href}
-                    onClick={() => {
-                      setTimeout(() => {
-                        setIsMenuOpen(false);
-                      }, 100);
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsMenuOpen(false);
+                      const targetId = item.href.substring(1);
+                      const element = document.getElementById(targetId);
+                      if (element) {
+                        const topPos = element.getBoundingClientRect().top + window.scrollY - 80;
+                        setTimeout(() => {
+                          window.scrollTo({
+                            top: topPos,
+                            behavior: 'smooth'
+                          });
+                        }, 50);
+                      }
                     }}
                     className="text-lg tracking-widest uppercase text-brand-muted hover:text-brand-primary transition-colors"
                   >
